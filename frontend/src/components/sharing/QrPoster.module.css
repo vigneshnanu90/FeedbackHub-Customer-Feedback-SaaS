@@ -1,0 +1,43 @@
+.page {
+  min-height: 100vh;
+  padding: var(--mantine-spacing-xl) var(--mantine-spacing-md);
+  background: linear-gradient(135deg, var(--mantine-color-indigo-0), var(--mantine-color-violet-0));
+}
+
+.poster {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 40px;
+  background: white;
+  border-radius: var(--mantine-radius-lg);
+  box-shadow: var(--mantine-shadow-lg);
+  text-align: center;
+  border-top: 8px solid var(--mantine-color-indigo-6);
+}
+
+.url {
+  word-break: break-all;
+}
+
+@media print {
+  .noPrint {
+    display: none !important;
+  }
+
+  .page {
+    min-height: auto;
+    padding: 0;
+    background: none;
+  }
+
+  .poster {
+    max-width: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 24px 0;
+  }
+
+  @page {
+    margin: 16mm;
+  }
+}

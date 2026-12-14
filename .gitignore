@@ -1,0 +1,47 @@
+# ---------- Python ----------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+*.db
+*.sqlite3
+
+# ---------- Node ----------
+node_modules/
+dist/
+coverage/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Environment files ----------
+.env
+.env.*
+!.env.example
+
+# ---------- App data ----------
+uploads/
+
+# ---------- Claude Code (keep .claude/ tracked, ignore local settings) ----------
+.claude/settings.local.json
+
+# ---------- OS / editors ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~

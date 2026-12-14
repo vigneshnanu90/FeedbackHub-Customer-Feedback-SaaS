@@ -1,0 +1,23 @@
+.row {
+  display: block;
+  padding: var(--mantine-spacing-sm);
+  border-radius: var(--mantine-radius-md);
+  border-left: 3px solid var(--mantine-color-red-4);
+  background: var(--mantine-color-red-0);
+  transition: background-color 120ms ease;
+}
+
+.row:hover {
+  background: var(--mantine-color-red-1);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--mantine-color-indigo-5);
+  outline-offset: 2px;
+}
+
+.preWrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+

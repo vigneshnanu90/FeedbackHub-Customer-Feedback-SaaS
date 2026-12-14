@@ -1,0 +1,24 @@
+.root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(129, 140, 248, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(192, 132, 252, 0.3), transparent 45%),
+    linear-gradient(160deg, #eef2ff 0%, #f5f3ff 50%, #fdf4ff 100%);
+  padding: var(--mantine-spacing-md) var(--mantine-spacing-sm);
+}
+
+@media (min-width: 48em) {
+  .root {
+    padding: var(--mantine-spacing-xl) var(--mantine-spacing-md);
+  }
+}
+
+.card {
+  border-top: 4px solid var(--mantine-color-indigo-5);
+}
+
+.preWrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

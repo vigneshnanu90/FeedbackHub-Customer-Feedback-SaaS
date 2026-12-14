@@ -1,0 +1,17 @@
+.row {
+  display: block;
+  width: 100%;
+  padding: var(--mantine-spacing-sm);
+  border-radius: var(--mantine-radius-md);
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+  transition: background-color 120ms ease;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover,
+.row:focus-visible {
+  background-color: var(--mantine-color-gray-0);
+}

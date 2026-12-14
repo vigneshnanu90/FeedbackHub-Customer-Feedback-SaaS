@@ -1,0 +1,23 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--mantine-shadow-md);
+}
+
+.accent {
+  height: 4px;
+  background: linear-gradient(90deg, var(--mantine-color-indigo-5), var(--mantine-color-violet-5));
+}
+
+.accentClosed {
+  height: 4px;
+  background: var(--mantine-color-gray-3);
+}

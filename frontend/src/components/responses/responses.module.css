@@ -1,0 +1,25 @@
+.preWrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cardLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    box-shadow 150ms ease,
+    transform 150ms ease,
+    border-color 150ms ease;
+}
+
+.cardLink:hover {
+  border-color: var(--mantine-color-indigo-3);
+  box-shadow: var(--mantine-shadow-md);
+  transform: translateY(-1px);
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid var(--mantine-color-indigo-5);
+  outline-offset: 2px;
+}

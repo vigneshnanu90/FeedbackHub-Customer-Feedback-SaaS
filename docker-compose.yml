@@ -1,0 +1,66 @@
+# FeedbackHub production-like stack: PostgreSQL 16 + FastAPI backend + nginx-served SPA.
+#   Requires a .env with real SECRET_KEY and IP_HASH_SALT (the backend refuses to start in
+#   production with placeholders) - see README "Run with Docker".
+#   docker compose up -d --build
+#   Frontend: http://localhost:3000   API: http://localhost:8000 (API docs disabled in production)
+name: feedbackhub
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: feedbackhub
+      POSTGRES_PASSWORD: feedbackhub
+      POSTGRES_DB: feedbackhub
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U feedbackhub -d feedbackhub"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    # Values below override anything in .env so the containers talk to each other correctly.
+    environment:
+      DATABASE_URL: postgresql://feedbackhub:feedbackhub@db:5432/feedbackhub
+      FRONTEND_URL: http://localhost:3000
+      CORS_ORIGINS: http://localhost:3000
+      ENVIRONMENT: production
+    # $$ defers expansion to the container shell (value from .env or the image default).
+    command: >
+      sh -c "alembic upgrade head &&
+             exec uvicorn app.main:app --host 0.0.0.0 --port 8000
+             --proxy-headers --forwarded-allow-ips \"$${FORWARDED_ALLOW_IPS:-127.0.0.1}\""
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    environment:
+      # Allowed in the Content-Security-Policy connect-src; must match VITE_API_URL's origin.
+      API_ORIGIN: http://localhost:8000
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  pgdata:
+  uploads:

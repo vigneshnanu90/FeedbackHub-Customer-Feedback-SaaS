@@ -1,0 +1,22 @@
+.root {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--mantine-spacing-xl) var(--mantine-spacing-md);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(129, 140, 248, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(167, 139, 250, 0.35), transparent 45%),
+    linear-gradient(135deg, var(--mantine-color-indigo-0) 0%, var(--mantine-color-violet-0) 100%);
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  backdrop-filter: blur(6px);
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20px 45px -20px rgba(67, 56, 202, 0.35);
+}

@@ -1,0 +1,42 @@
+.sortableItem {
+  touch-action: manipulation;
+}
+
+.dragging {
+  position: relative;
+  z-index: 10;
+  box-shadow: var(--mantine-shadow-lg);
+  opacity: 0.95;
+}
+
+.cardError {
+  border-color: var(--mantine-color-red-4);
+}
+
+.handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.headerButton {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.preview {
+  background: linear-gradient(180deg, var(--mantine-color-indigo-0), var(--mantine-color-gray-0) 220px);
+}
+
+@media (min-width: 62em) {
+  .sticky {
+    position: sticky;
+    top: calc(var(--app-shell-header-height, 60px) + var(--mantine-spacing-md));
+    max-height: calc(100vh - var(--app-shell-header-height, 60px) - 2 * var(--mantine-spacing-md));
+    overflow-y: auto;
+  }
+}
